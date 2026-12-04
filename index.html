@@ -1,10 +1,8 @@
 <!doctype html>
-<html lang="ja"><head>
- <link rel="icon" type="image/png" href="./icon.png">
-<link rel="apple-touch-icon" href="./icon.png">
- <meta charset="utf-8">
+<html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>World Mapnote</title>
+<script>try{var t=localStorage.getItem("whtheme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <style>
 :root{--sea:#c9d8e4;--land:#ffffff;--edge:#7f8896;--bar:rgba(250,251,253,.93);--line:#c3cbd6;--tx:#1b2a41;--mut:#5d6878;--ac:#27457a;--onac:#fff;--ac2:#1d6a6a;--halo:rgba(255,255,255,.85);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--sea:#18222e;--land:#ffffff;--edge:#7a8798;--bar:rgba(30,38,50,.94);--line:#3b4757;--tx:#e6ebf2;--mut:#9aa6b6;--ac:#8fb0ee;--onac:#101820;--ac2:#6fc1bd;--halo:rgba(24,34,46,.85)}}
@@ -93,7 +91,7 @@ input[type=color]{height:44px;padding:2px;cursor:pointer}
 .th .ic{width:14px;height:14px}
 @keyframes pin{from{transform:translateX(40px);opacity:.2}to{transform:none;opacity:1}}
 .pg.push{animation:pin .22s ease}
-#yr #trk{inset:86px 0 0 0}
+#yr #trk{inset:106px 0 0 0}
 #yr #yl{position:absolute;top:10px;left:0;right:0;transform:none;background:none;border:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;border-radius:0;text-align:center;text-shadow:none;letter-spacing:0;color:var(--tx)}
 #yr #yl small{display:block;font-size:12px;color:var(--mut);letter-spacing:.12em}
 #yr #yl b{display:block;font:700 30px/1.15 ui-rounded,'SF Pro Rounded','Hiragino Maru Gothic ProN',system-ui,sans-serif;font-variant-numeric:tabular-nums}
@@ -132,9 +130,39 @@ body.moving{--bar:rgba(255,255,255,.88)}
 #ctx{position:absolute;display:none;gap:6px;padding:6px;border-radius:30px;z-index:12;background:var(--bar);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);border:1px solid var(--line);box-shadow:0 8px 28px rgba(20,60,90,.3)}
 #ctx button[disabled]{opacity:.35}
 #app{-webkit-touch-callout:none}
+
+#yr #yl{pointer-events:auto;cursor:pointer}
+#yr.col{bottom:auto;height:120px}
+#yr.col #trk{display:none}
+#lq{width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.7);color:var(--tx);margin:6px 0 4px}
+img.brand{width:76px;height:76px;border-radius:19px;display:block;box-shadow:0 6px 18px rgba(20,60,90,.25)}
+.segs{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0 4px}
+.segs span{color:var(--mut);font-size:14px;margin-right:4px}
+.seg{width:auto;height:44px;min-width:0;border-radius:14px;padding:0 22px;font-size:15px}
+.hp{background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin:8px 0}
+.hp summary{cursor:pointer;font-weight:600}
+.hp p{margin:8px 0 0;color:var(--mut);font-size:14px;line-height:1.65}
+html[data-theme="dark"]:root:root:root{--sea:#0b1626;--land:#2c3d57;--bar:rgba(18,28,46,.6);--line:rgba(255,255,255,.2);--tx:#eef4ff;--mut:#a9b8cf;--ac:#eef4ff;--onac:#08121f;--ac2:#46d1c3;--halo:rgba(11,22,38,.9);color-scheme:dark}
+html[data-theme="dark"] body{background:#0b1626}
+html[data-theme="dark"] #base{background:linear-gradient(#10243d,#07101d)}
+html[data-theme="dark"] #grid{stroke:#8fb4d8;opacity:.16}
+html[data-theme="dark"] button{background:rgba(255,255,255,.09)}
+html[data-theme="dark"] button.on{background:#eef4ff;color:#08121f;border-color:#eef4ff}
+html[data-theme="dark"] .sw.on{outline-color:#eef4ff}
+html[data-theme="dark"] .sw{box-shadow:0 0 0 1px rgba(255,255,255,.3)}
+html[data-theme="dark"] .ring circle{stroke:#eef4ff}
+html[data-theme="dark"] .m text{fill:#eef4ff}
+html[data-theme="dark"] .f input,html[data-theme="dark"] .f textarea,html[data-theme="dark"] #io,html[data-theme="dark"] #npn,html[data-theme="dark"] #rn,html[data-theme="dark"] #lq{background:rgba(255,255,255,.08)}
+html[data-theme="dark"] #menu{background:linear-gradient(135deg,#0d1b2e,#07101d)}
+html[data-theme="dark"] .ml{background:rgba(255,255,255,.04)}
+html[data-theme="dark"] .fc,html[data-theme="dark"] .hp{background:rgba(255,255,255,.06)}
+html[data-theme="dark"] .tl2{color:#7db4ff}
+html[data-theme="dark"] .tk,html[data-theme="dark"] #hd{background:#eef4ff}
+html[data-theme="dark"] body.moving{--bar:rgba(18,28,46,.92)}
+html[data-theme="dark"] #toast{background:rgba(238,244,255,.92);color:#08121f}
 </style></head><body>
 <div id="app">
-<svg id="base"><g id="bw"><use id="ulL" href="#lg" x="-360"/><use id="ulR" href="#lg" x="360"/><g id="lg"><g id="land" fill="var(--land)" stroke="var(--land)" stroke-width="1" stroke-linejoin="round"></g><path id="grid" fill="none" stroke="var(--edge)" stroke-width=".6" opacity=".3" vector-effect="non-scaling-stroke"/></g></g></svg><svg id="map"><g id="world"><use id="ucL" href="#content" x="-360"/><use id="ucR" href="#content" x="360"/><g id="content"><g id="ars"></g><g id="imgs"></g><g id="strk"></g><g id="mk"></g></g><g id="hnd"></g></g></svg>
+<svg id="base"><g id="bw"><use id="ulL" href="#lg" x="-360"/><use id="ulR" href="#lg" x="360"/><g id="lg"><g id="land" fill="var(--land)" stroke="var(--land)" stroke-width="1" stroke-linejoin="round"></g><path id="grid" fill="none" stroke="var(--edge)" stroke-width=".6" opacity=".3" vector-effect="non-scaling-stroke"/></g></g></svg><svg id="map"><g id="world"><use id="ucL" href="#content" x="-360"/><use id="ucR" href="#content" x="360"/><g id="content"><g id="ars"></g><g id="imgs"></g><g id="strk"></g><g id="mk"></g></g><g id="big"></g><g id="hnd"></g></g></svg>
 <div id="bar">
 <button data-m="move" data-ic="move" aria-label="移動" class="on"></button><button data-m="sel" data-ic="sel" aria-label="囲んで選択してコピー"></button><button data-m="pen" data-ic="pen" aria-label="ペン"></button><button data-m="hl" data-ic="hl" aria-label="マーカー"></button><button data-m="erase" data-ic="erase" aria-label="消しゴム"></button><button data-m="term" data-ic="term" aria-label="用語を点で置く"></button><button data-m="area" data-ic="area" aria-label="用語を範囲で囲む"></button><button data-m="note" data-ic="note" aria-label="注釈"></button><button id="bimg" data-ic="image" aria-label="画像を追加"></button><input type="file" id="file" accept="image/*" hidden>
 <span class="sep"></span><span id="sw"></span><input type="range" id="wd" min="1" max="14" value="3" aria-label="ペンの太さ">
@@ -142,7 +170,7 @@ body.moving{--bar:rgba(255,255,255,.88)}
 <span class="sep"></span><button id="blib" data-ic="book" aria-label="用語庫（登録した用語の一覧）"></button><button id="bio" data-ic="download" aria-label="データの書き出し・読み込み"></button><button id="bhome" data-ic="home" aria-label="プロジェクト一覧"></button>
 </div>
 
-<div id="yr"><div id="yl"></div><div id="trk"><div id="hd"></div></div></div>
+<div id="yr"><div id="yl" title="タップで年代バーの表示/非表示"></div><div id="trk"><div id="hd"></div></div></div>
 <div id="zoom"><div id="zv" title="倍率（地図の横幅が画面にちょうど収まる大きさが ×1）">×1.0</div><button id="zi" data-ic="plus" aria-label="拡大"></button><button id="zo" data-ic="minus" aria-label="縮小"></button></div>
 <div id="hint"></div>
 <div id="imgbar"><button data-i="up" data-ic="plus" aria-label="画像を拡大"></button><button data-i="dn" data-ic="minus" aria-label="画像を縮小"></button><button data-i="del" data-ic="trash" aria-label="画像を削除"></button><button data-i="x" data-ic="close" aria-label="選択解除"></button></div>
@@ -166,7 +194,7 @@ const P=(lo,la)=>[lo+180,90-la];
 const nx=x=>((x%360)+360)%360;
 const PY=la=>180-(180/Math.PI)*Math.log(Math.tan(Math.PI/4+Math.max(-85,Math.min(85,la))*Math.PI/360));
 const yl=y=>y<0?'紀元前'+(-y)+'年':y+'年';
-const ylH=y=>'<small>'+(y<0?'紀元前':'西暦')+'</small><b>'+Math.abs(y)+'</b>';
+const ylH=y=>'<small>'+(y<0?'紀元前':'西暦')+'</small><b>'+Math.abs(y)+'</b><small>〜'+(PE()<0?'前':'')+Math.abs(PE())+'</small>';
 const LAND=[
 [[-168,66],[-156,71],[-125,70],[-95,72],[-80,73],[-62,66],[-56,52],[-66,45],[-76,38],[-81,30],[-80,25],[-84,30],[-90,29],[-97,26],[-97,20],[-91,18],[-87,21],[-83,15],[-78,9],[-84,8],[-92,14],[-105,20],[-110,24],[-113,31],[-117,32],[-124,40],[-124,48],[-135,58],[-150,60],[-165,60]],
 [[-78,9],[-72,12],[-62,10],[-50,0],[-35,-6],[-39,-15],[-48,-26],[-58,-38],[-65,-42],[-68,-52],[-72,-52],[-75,-45],[-71,-30],[-70,-18],[-81,-5],[-80,0],[-77,4]],
@@ -195,7 +223,7 @@ function showCtx(px,py,items){ctx.innerHTML=items.map((it,i)=>'<button data-n="'
 function paste(w){const c=S.clip;if(!c||!c.k)return toast('コピーしたものがありません');snap();const e=era(),d=JSON.parse(JSON.stringify(c.d));if(c.k==='g'){pasteG(d,w,e);return}d.id=uid();
  if(c.k==='s'){const xs=d.p.map(a=>a[0]),ys=d.p.map(a=>a[1]),cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2;d.p=d.p.map(a=>[+(a[0]+w[0]-cx).toFixed(4),+(a[1]+w[1]-cy).toFixed(4)]);e.strokes.push(d)}else{d.x=w[0]-d.w/2;d.y=w[1]-d.h/2;e.images.push(d);sel=d.id}
  render();save();toast('貼り付けました')}
-function longPress(t){if(tap!==t||t.moved||t.rs)return;const r=svg.getBoundingClientRect(),px=t.x-r.left,py=t.y-r.top,v=S.view,w=[nx((px-v.x)/v.k),(py-v.y)/v.k],e=era();if(t.t.closest&&t.t.closest('.m'))return;t.lpDone=true;
+function longPress(t){if(tap!==t||t.moved||t.rs||t.grp)return;const r=svg.getBoundingClientRect(),px=t.x-r.left,py=t.y-r.top,v=S.view,w=[nx((px-v.x)/v.k),(py-v.y)/v.k],e=era();if(t.t.closest&&t.t.closest('.m'))return;t.lpDone=true;
  const hit=[...e.strokes].reverse().find(s=>[0,-360,360].some(o=>near(s.p,[w[0]+o,w[1]],14/v.k+s.w/2))),el=t.t.closest&&t.t.closest('[data-i]');
  if(hit)showCtx(px,py,[{ic:'copy',l:'コピー',f:()=>{S.clip={k:'s',d:JSON.parse(JSON.stringify(hit))};save();toast('コピーしました')}},{ic:'trash',l:'削除',f:()=>{snap();e.strokes=e.strokes.filter(s=>s!==hit);render();save()}}]);
  else if(el){const o=e.images.find(i=>i.id===el.dataset.i);if(!o)return;sel=o.id;render();showCtx(px,py,[{ic:'copy',l:'コピー',f:()=>{S.clip={k:'i',d:JSON.parse(JSON.stringify(o))};save();toast('コピーしました')}},{ic:'trash',l:'削除',f:()=>{snap();e.images=e.images.filter(i=>i!==o);sel=null;render();save()}}])}
@@ -211,7 +239,7 @@ function finishSel(c){if(c.p.length<6)return;const e=era(),poly=c.p;resetSel();
 function pasteG(d,w,e){const xs=[],ys=[];d.strokes.forEach(s=>s.p.forEach(a=>{xs.push(a[0]);ys.push(a[1])}));d.images.forEach(o=>{xs.push(o.x,o.x+o.w);ys.push(o.y,o.y+o.h)});d.notes.forEach(o=>{xs.push(o.x);ys.push(o.y)});
  const dx=w[0]-(Math.min(...xs)+Math.max(...xs))/2,dy=w[1]-(Math.min(...ys)+Math.max(...ys))/2;
  d.strokes.forEach(s=>{s.id=uid();s.p=s.p.map(a=>[+(a[0]+dx).toFixed(4),+(a[1]+dy).toFixed(4)]);e.strokes.push(s)});d.images.forEach(o=>{o.id=uid();o.x+=dx;o.y+=dy;e.images.push(o)});d.notes.forEach(o=>{o.id=uid();o.x+=dx;o.y+=dy;e.notes.push(o)});render();save();toast('貼り付けました')}
-function openIO2(){panel('<h2>データ</h2><p class="m2">変更は自動で保存されます（この端末内）。別の端末への移行やバックアップには、ファイルに保存してください。</p><button class="wide on" data-a="savef">ファイルに保存</button><button class="wide" data-a="file">ファイルから読み込む</button><p class="m2">読み込みは、今のデータに追加されます（上書きしません）。</p>')}
+function openIO2(){panel('<h2>データ</h2><p class="m2">変更は自動で保存されます（この端末内）。別の端末への移行やバックアップには、ファイルに保存してください。</p><button class="wide on" data-a="savef">ファイルに保存</button><button class="wide" data-a="file">ファイルから読み込む</button><button class="wide" data-a="addsample">サンプルの用語を追加</button><p class="m2">読み込みは、今のデータに追加されます（上書きしません）。</p>')}
 function clampV(T){const W=svg.clientWidth,H=svg.clientHeight;T.k=Math.min(400,Math.max(T.k,Math.min(W/360,H/210)*.7));const mh=210*T.k;T.y=mh<H?(H-mh)/2-40*T.k:Math.min(-40*T.k,Math.max(H-250*T.k,T.y));return T}
 
 function sv(){if(window._r)return;window._r=requestAnimationFrame(()=>{window._r=0;setView()})}
@@ -224,40 +252,209 @@ function startMomentum(){const n=vs.length;if(!PB||n<2){panEnd();return}const a=
  const step=t=>{const d=Math.min(32,t-last);last=t;const f=Math.pow(.94,d/16.7);vx*=f;vy*=f;const ny=PV.y+vy*d;panMove(PV.x+vx*d,ny);if(PV.y!==ny)vy=0;if(Math.hypot(vx,vy)<.02){mom=0;panEnd();return}mom=requestAnimationFrame(step)};mom=requestAnimationFrame(step)}
 function lk(text,self){text=text||'';const ns=S.terms.filter(t=>t.id!==self&&t.name&&t.name.length>=2&&text.includes(t.name)).sort((a,b)=>b.name.length-a.name.length);if(!ns.length)return esc(text);
  let out='',i=0;while(i<text.length){const m=ns.find(t=>text.startsWith(t.name,i));if(m){out+='<a class="tl2" data-a="jump" data-id="'+m.id+'">'+esc(m.name)+'</a>';i+=m.name.length}else{out+=esc(text[i]);i++}}return out}
-async function flush(){clearTimeout(st);if(!PID)return;try{await idbSet('p:'+PID,S);const l=(await idbGet('plist'))||[],p=l.find(x=>x.id===PID);if(p){p.updated=Date.now();await idbSet('plist',l)}}catch(e){toast('保存できませんでした。「データ」からファイルに保存してください')}}
-async function openProject(id){const d=await idbGet('p:'+id);if(!d)return toast('開けませんでした');S=d;S.eras=S.eras||{};S.terms=S.terms||[];S.pal=S.pal||[...PAL0];S.ver=2;PID=id;undo=[];sel=null;resetSel();
+let lastToast=0;
+async function flush(){clearTimeout(st);if(!PID)return;let ok=false,err=null;
+ try{S.saved=Date.now();const j=JSON.stringify(S);try{await idbSet('p:'+PID,j);ok=true}catch(e){err=e}try{localStorage.setItem('whp:'+PID,ok?'':j);if(!ok)ok=true}catch(e2){if(!ok)err=err||e2}}catch(e){err=e}
+ if(ok){try{const l=(await idbGet('plist'))||[],p=l.find(x=>x.id===PID);if(p){p.updated=Date.now();await idbSet('plist',l)}}catch(e){}}
+ else if(Date.now()-lastToast>20000){lastToast=Date.now();toast('保存できませんでした（'+((err&&err.name)||'不明')+'）。「データ」からファイルに保存してください')}}
+async function openProject(id){let d=await idbGet('p:'+id),f=null;try{f=localStorage.getItem('whp:'+id)}catch(e){}
+ const pr=v=>{try{return typeof v==='string'?JSON.parse(v):v}catch(e){return null}};d=pr(d);f=f?pr(f):null;if(f&&(!d||(f.saved||0)>(d.saved||0)))d=f;if(!d)return toast('開けませんでした');S=d;S.eras=S.eras||{};if(S.ev!==3){const ne={};for(const k in S.eras){const y=snapY(+k),e=S.eras[k],t=ne[y]||(ne[y]={strokes:[],images:[],notes:[]});t.strokes.push(...(e.strokes||[]));t.images.push(...(e.images||[]));t.notes.push(...(e.notes||[]))}S.eras=ne;S.ev=3}S.terms=S.terms||[];S.pal=S.pal||[...PAL0];S.ver=2;PID=id;undo=[];sel=null;resetSel();
  document.querySelectorAll('.sw').forEach((b,i)=>{b.style.background=S.pal[i];b.classList.toggle('on',i===0)});color=S.pal[0];setMode('move');menu.style.display='none';if(!S.view)initView();setYear(S.year||650)}
-async function newProject(name,sample){const b=seed();if(!sample)b.terms=[];b.pal=[...PAL0];const id=uid(),l=(await idbGet('plist'))||[];l.push({id,name,updated:Date.now()});await idbSet('p:'+id,b);await idbSet('plist',l);return id}
+async function newProject(name,sample){const b=seed();b.terms=sample?sampleTerms():[];b.pal=[...PAL0];const id=uid(),l=(await idbGet('plist'))||[];l.push({id,name,updated:Date.now()});await idbSet('p:'+id,b);await idbSet('plist',l);return id}
 async function showMenu(){const l=(await idbGet('plist'))||[];menu.style.display='flex';
- const FT=[['timeline','年代スライダー','左のバーで紀元前3000年〜2050年を50年ごとに移動。年代ごとに書き込みと用語が切り替わります。'],
+ const th=document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';
+ const FT=[['timeline','年代スライダー','左のバーで紀元前3000年〜2029年を移動。紀元前は250年刻み、近代は5〜10年刻みと、時代に合わせて細かさが変わります。'],
  ['term','用語を点・範囲で登録','地図をタップして点を、ペンで囲んで範囲を登録。色も自由に選べ、指定した年代の間だけ表示されます。'],
  ['pen','ペン・マーカー・消しゴム','Apple Pencilや指で書き込み。色の丸を長押しすると、円が一周してパレットが開きます。'],
- ['sel','囲んでコピー・貼り付け','文字や図をペンで囲んで選択し、コピー。何もない場所を長押しすると貼り付けられます。'],
+ ['sel','囲んでコピー・移動','文字や図をペンで囲んで選択。コピーや削除のほか、選択範囲の中をドラッグしてそのまま移動できます。'],
  ['image','画像','写真を地図に貼り、四隅の丸で大きさを変更。用語の説明にも画像を追加できます。'],
- ['book','用語庫とリンク','説明文に別の用語名があると青いリンクになり、タップでその用語のページへ移動できます。'],
+ ['book','用語庫とリンク','用語庫で検索や表示の切り替え。説明文に別の用語名があると青いリンクになります。'],
  ['move','地図の操作','ドラッグで移動、2本指で拡大縮小。左右はループし、右下に倍率が表示されます。'],
- ['download','保存とバックアップ','変更は自動で保存されます。右上バーの保存アイコンから、ファイルに書き出して持ち運べます。'],
- ['eye','ボタンの名前','わからないボタンは長押しすると、その操作の名前が表示されます。']];
+ ['download','保存とバックアップ','変更は自動で保存されます。保存アイコンから、ファイルに書き出して持ち運べます。']];
+ const HP=[['ペンの線が出ない・途切れるとき（Scribble）','iPadの「設定」→「Apple Pencil」→「Scribble」をオフにしてください。Scribbleがオンだと、Apple Pencilで書いた線が文字入力として扱われ、線がまったく出なかったり、途中で消えたり、連続して書けなかったりします。',1],
+ ['はじめかた','「新規プロジェクトを作成」でプロジェクトを作り、左のバーで年代を選びます。地図に用語を置いたり、ペンで書き込んだりして、年代ごとのノートを作ります。'],
+ ['囲んで選択して移動・コピー','バーの左から2番目のアイコンで、ペンで囲むと選択されます。画面下のボタンでコピーや削除。選択した範囲の中をドラッグすると、そのまま移動できます。何もない場所を長押しすると、コピーしたものを貼り付けられます。'],
+ ['年代バーを隠す','左のバーの上にある年号をタップすると、スライダーを隠せます。もう一度タップすると表示されます。'],
+ ['用語庫の使い方','上の検索欄で名前・説明・地域から探せます。目のアイコンで地図への表示を切り替え、右のアイコンで詳細を開きます。'],
+ ['ボタンの名前がわからない','ボタンを長押しすると、その操作の名前が表示されます。'],
+ ['データの保存','変更は自動で保存されます。保存アイコンから「ファイルに保存」を押すと、共有メニューなどでファイルに書き出せます。うまく保存できない場合は、表示された内容をコピーしてメモなどに保存してください。']];
  const rows=l.length?l.sort((a,b)=>b.updated-a.updated).map(p=>'<div class="pr">'+(ren===p.id?'<input id="rn" value="'+esc(p.name)+'"><button data-m2="rnok" data-id="'+p.id+'" data-ic="check" aria-label="決定"></button>':'<button class="po" data-m2="open" data-id="'+p.id+'"><b>'+esc(p.name)+'</b><small>'+new Date(p.updated).toLocaleDateString('ja-JP')+'</small></button><button data-m2="ren" data-id="'+p.id+'" data-ic="edit" aria-label="名前を変更"></button><button data-m2="del" data-id="'+p.id+'" data-ic="trash" aria-label="削除"></button>')+'</div>').join(''):'<p class="m2">まだプロジェクトがありません。下から作成してください。</p>';
- menu.innerHTML='<div class="mc"><div class="ml"><div class="brand">'+ic('area')+'</div><h1>世界史マップノート</h1><p class="sub">年代と地図で、自分だけの世界史ノートを。</p><h2>プロジェクト</h2>'+rows+'<div class="np"><input id="npn" placeholder="新しいプロジェクト名"><label><input type="checkbox" id="nps" checked> サンプルの用語を入れる</label><button class="wide on" data-m2="new">新規プロジェクトを作成</button></div></div><div class="mr"><h2>できること</h2><div class="fg">'+FT.map(f=>'<div class="fc">'+ic(f[0])+'<h3>'+f[1]+'</h3><p>'+f[2]+'</p></div>').join('')+'</div></div></div>';fill(menu)}
+ menu.innerHTML='<div class="mc"><div class="ml"><img class="brand" src="'+ICON+'" alt=""><h1>世界史マップノート</h1><p class="sub">年代と地図で、自分だけの世界史ノートを。</p><h2>プロジェクト</h2>'+rows+'<div class="np"><input id="npn" placeholder="新しいプロジェクト名"><label><input type="checkbox" id="nps" checked> サンプルの用語を入れる（約130件）</label><button class="wide on" data-m2="new">新規プロジェクトを作成</button></div><h2>設定</h2><div class="segs"><span>表示モード</span><button class="seg'+(th==='light'?' on':'')+'" data-m2="theme" data-t="light">ライト</button><button class="seg'+(th==='dark'?' on':'')+'" data-m2="theme" data-t="dark">ダーク</button></div></div><div class="mr"><h2>できること</h2><div class="fg">'+FT.map(f=>'<div class="fc">'+ic(f[0])+'<h3>'+f[1]+'</h3><p>'+f[2]+'</p></div>').join('')+'</div><h2>ヘルプ</h2>'+HP.map(h=>'<details class="hp"'+(h[2]?' open':'')+'><summary>'+h[0]+'</summary><p>'+h[1]+'</p></details>').join('')+'</div></div>';fill(menu)}
 async function boot(){let l=await idbGet('plist');if(!l){l=[];try{if(load()){const id=uid();l.push({id,name:'マイプロジェクト',updated:Date.now()});await idbSet('p:'+id,JSON.parse(JSON.stringify(S)))}await idbSet('plist',l)}catch(e){toast('この環境では保存機能が使えません')}}showMenu()}
 function thumbs(){const e=$('#f-imgs');if(!e)return;e.innerHTML=formImgs.map((s,i)=>'<span class="th"><img src="'+s+'"><button data-a="timgdel" data-id="'+i+'" data-ic="close" aria-label="画像を削除"></button></span>').join('');fill(e)}
 function readImg(f,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.82))};im.src=r.result};r.readAsDataURL(f)}
+const xw=p=>{let a=1e9,b=-1e9;for(const q of p){if(q[0]<a)a=q[0];if(q[0]>b)b=q[0]}return b-a};
+function selBox(){const E=era();let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;const ad=(x,y)=>{if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y};
+ E.strokes.forEach(s=>{if(SEL.s.has(s.id))s.p.forEach(a=>ad(a[0],a[1]))});E.images.forEach(i=>{if(SEL.i.has(i.id)){ad(i.x,i.y);ad(i.x+i.w,i.y+i.h)}});E.notes.forEach(n=>{if(SEL.n.has(n.id))ad(n.x,n.y)});return x0>x1?null:[x0,y0,x1,y1]}
+const inBox=(w,b,m)=>[0,-360,360].some(o=>w[0]+o>=b[0]-m&&w[0]+o<=b[2]+m&&w[1]>=b[1]-m&&w[1]<=b[3]+m);
+function snapSel(){const E=era(),O={s:{},i:{},n:{}};E.strokes.forEach(s=>{if(SEL.s.has(s.id))O.s[s.id]=s.p});E.images.forEach(i=>{if(SEL.i.has(i.id))O.i[i.id]=[i.x,i.y]});E.notes.forEach(n=>{if(SEL.n.has(n.id))O.n[n.id]=[n.x,n.y]});return O}
+function moveSel(t,w){const E=era(),dx=w[0]-t.grp.w0[0],dy=w[1]-t.grp.w0[1],O=t.grp.orig;if(!t.snapped){snap();t.snapped=1}
+ E.strokes=E.strokes.map(s=>O.s[s.id]?{...s,p:O.s[s.id].map(a=>[+(a[0]+dx).toFixed(4),+(a[1]+dy).toFixed(4)])}:s);
+ E.images.forEach(i=>{const o=O.i[i.id];if(o){i.x=o[0]+dx;i.y=o[1]+dy}});E.notes.forEach(n=>{const o=O.n[n.id];if(o){n.x=o[0]+dx;n.y=o[1]+dy}});rr()}
+function rr(){if(window._rr)return;window._rr=requestAnimationFrame(()=>{window._rr=0;render()})}
+const ICON='data:image/png;base64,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';
+[['icon',ICON],['apple-touch-icon',ICON]].forEach(([r,h])=>{const l=document.createElement('link');l.rel=r;l.href=h;document.head.append(l)});
+function setTheme(t){document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('whtheme',t)}catch(e){}}
+const SD=`メソポタミア文明|西アジア|-3500|-539|44.5|33|チグリス・ユーフラテス川流域の文明|シュメール人が都市国家を築き、楔形文字を生んだ。のちアッカド王国やバビロン第1王朝が栄えた。
+シュメール人|メソポタミア|-3500|-2000|46.1|30.9|最古の都市文明の担い手|ウルなどの都市国家を築き、楔形文字を発明した。メソポタミア文明の起点となる。
+アッカド王国|メソポタミア|-2334|-2154|44.4|33.3|最初の統一国家とされる王国|サルゴン1世がシュメール人の都市国家を統一した。
+バビロン第1王朝|メソポタミア|-1894|-1595|44.4|32.5|ハンムラビ王の王朝|ハンムラビ法典で知られ、メソポタミア文明の中心となった。
+ヒッタイト|アナトリア|-1650|-1180|34.6|40|鉄器を使った古代王国|エジプト新王国と争い、カデシュの戦いで知られる。
+エジプト古王国|エジプト|-2686|-2181|31.1|29.9|ピラミッドが築かれた時代|王(ファラオ)の権力が強く、ギザの大ピラミッドが造られた。
+エジプト新王国|エジプト|-1570|-1070|32.6|25.7|エジプトの最盛期|テーベを都とし、ヒッタイトと争った。ツタンカーメンはこの時代の王。
+ツタンカーメン|エジプト|-1332|-1323|32.6|25.7|若くして没した新王国の王|墓が1922年に発掘され、黄金のマスクが有名になった。エジプト新王国の王。
+ミノア文明|クレタ島|-2000|-1450|25.2|35.3|エーゲ海最古の青銅器文明|クノッソス宮殿が代表的な遺跡。のちミケーネ文明に影響を与えた。
+ミケーネ文明|ギリシア|-1600|-1100|22.8|37.7|ギリシア本土の青銅器文明|巨大な城塞を築いた。ミノア文明の影響を受け、前1200年頃に崩壊した。
+フェニキア人|地中海東岸|-1200|-300|35.5|33.9|海上交易で栄えた民族|アルファベットの原型を作り、カルタゴなどの植民市を建てた。
+ヘブライ王国|パレスチナ|-1020|-722|35.2|31.8|ユダヤ教を生んだ王国|ダヴィデ王とソロモン王のもとで栄え、のち分裂した。
+アッシリア帝国|西アジア|-911|-609|43.1|36.4|オリエントを初めて統一|鉄製武器と騎馬戦術で強大化し、ニネヴェを都とした。
+アケメネス朝ペルシア|イラン|-550|-330|52.9|29.9|オリエントを統一した大帝国|キュロス2世が建て、ダレイオス1世が最盛期を築いた。アレクサンドロス大王に滅ぼされた。
+ダレイオス1世|ペルシア|-550|-486|52.9|29.9|アケメネス朝の最盛期の王|州制度や「王の道」を整備した。ペルシア戦争を起こした。
+ペルシア戦争|エーゲ海|-499|-449|24|38.1|ギリシア対ペルシアの戦い|マラトンの戦いやサラミスの海戦でアテネなどのポリスが勝利した。アケメネス朝ペルシアの遠征に対抗した。
+アテネ|ギリシア|-800|-338|23.73|37.98|民主政が発達したポリス|ペリクレスの時代に黄金期を迎えた。ペルシア戦争後に海上同盟の盟主となった。
+スパルタ|ギリシア|-800|-371|22.43|37.07|軍事国家として知られるポリス|ペロポネソス戦争でアテネを破った。
+ペリクレス|アテネ|-495|-429|23.73|37.98|アテネ民主政の全盛期の指導者|パルテノン神殿の再建を進めた。ペロポネソス戦争の初期に病死した。
+ペロポネソス戦争|ギリシア|-431|-404|22.9|37.5|アテネとスパルタの戦争|スパルタが勝利したが、ポリス社会は衰退した。
+アレクサンドロス大王|マケドニア|-356|-323|22.5|40.6|東方遠征で大帝国を築いた王|アケメネス朝ペルシアを滅ぼし、インド西北部まで進んだ。ヘレニズム時代の幕を開けた。
+ヘレニズム時代|地中海東部|-323|-30|29.9|31.2|ギリシア文化と東方文化が融合|アレクサンドリアが学問の中心となった。アレクサンドロス大王の死後に始まった。
+アレクサンドリア|エジプト|-331|641|29.9|31.2|学問で栄えた大都市|大図書館やムセイオンがあった。ヘレニズム時代の中心。
+ローマ共和政|イタリア|-509|-27|12.5|41.9|貴族と平民の共和政|ポエニ戦争に勝利して地中海に覇権を広げた。カエサルの時代に内乱が続いた。
+ポエニ戦争|地中海西部|-264|-146|10.3|36.8|ローマとカルタゴの戦争|ハンニバルの活躍で知られ、ローマが勝利した。カルタゴが滅亡した。
+カルタゴ|北アフリカ|-814|-146|10.3|36.85|フェニキア人が建てた植民市|地中海貿易で栄えたが、ポエニ戦争で滅ぼされた。
+カエサル|ローマ|-100|-44|12.5|41.9|ガリアを征服した政治家|ローマ共和政の内乱を勝ち抜き独裁官となったが、暗殺された。
+ローマ帝国|地中海世界|-27|476|12.5|41.9|地中海を囲む大帝国|アウグストゥスが元首政を始めた。五賢帝の時代に最盛期となった。
+五賢帝|ローマ帝国|96|180|12.5|41.9|ローマ帝国の最盛期|トラヤヌス帝のとき領土が最大となった。ローマ帝国の繁栄期。
+ミラノ勅令|ローマ帝国|313|313|9.19|45.46|キリスト教を公認|コンスタンティヌス帝が出した。ローマ帝国でキリスト教が公認された。
+コンスタンティノープル|トルコ|330|1453|28.98|41.01|ビザンツ帝国の首都|コンスタンティヌス帝が建設し、のちオスマン帝国に征服された。
+ゲルマン人の大移動|ヨーロッパ|375|568|15|50|ゲルマン人が各地へ移動|ローマ帝国の領内に移住し、西ローマ帝国の滅亡につながった。フランク王国が建国された。
+西ローマ帝国滅亡|イタリア|476|476|12.2|44.4|西ローマ帝国が滅びた年|ゲルマン人傭兵隊長オドアケルが皇帝を退位させた。
+インダス文明|南アジア|-2600|-1800|68.1|27.3|モヘンジョ=ダロなどの都市文明|整った都市計画を持ち、インダス文字が使われた。
+ガウタマ=シッダールタ|インド|-563|-483|83.5|27.5|仏教を開いた人物|釈迦と呼ばれる。のちアショーカ王が仏教を保護した。
+マウリヤ朝|インド|-317|-180|85.1|25.6|インドを初めて統一|アショーカ王のとき最盛期を迎えた。
+アショーカ王|インド|-268|-232|85.1|25.6|仏教を保護した王|マウリヤ朝の王で、各地に石柱碑を建てた。
+クシャーナ朝|中央アジア|30|375|71.5|34|ガンダーラ美術が栄えた王朝|カニシカ王のとき最盛期となり、大乗仏教が広まった。
+グプタ朝|インド|320|550|85.1|25.6|インド古典文化の黄金期|サンスクリット文学や数学が発達した。
+デリー=スルタン朝|北インド|1206|1526|77.2|28.6|イスラーム政権の5王朝|インドにイスラーム教を広め、ムガル帝国に取って代わられた。
+ムガル帝国|インド|1526|1858|78|27.2|インドの大イスラーム帝国|バーブルが建て、アクバル帝が全盛期を築いた。イギリスに滅ぼされた。
+殷|中国|-1600|-1046|114.3|36.1|甲骨文字を使った王朝|青銅器と占いを用いた神権政治を行った。周に滅ぼされた。
+周|中国|-1046|-256|108.9|34.3|封建制を行った王朝|のち春秋時代と戦国時代の混乱期に入った。
+春秋時代|中国|-770|-403|112.5|34.7|諸侯が覇を競った時代|孔子が活躍した。周の権威が衰えた。
+戦国時代|中国|-403|-221|113|35|七雄が争った時代|鉄器が普及し、諸子百家が活躍した。秦が統一して終わった。
+孔子|魯|-551|-479|117|35.6|儒家の祖|仁と礼を説いた。弟子たちが『論語』をまとめた。春秋時代の思想家。
+秦|中国|-221|-206|108.7|34.3|中国を初めて統一|始皇帝が郡県制を整え、文字や度量衡を統一した。
+始皇帝|中国|-259|-210|108.7|34.3|秦の初代皇帝|万里の長城を整備した。咸陽を都とした。
+咸陽|中国|-350|-206|108.7|34.3|秦の都|商鞅の改革ののち、始皇帝が都とした。
+漢|中国|-202|220|108.9|34.3|約400年続いた統一王朝|劉邦が建て、武帝のとき最盛期を迎えた。
+武帝|漢|-156|-87|108.9|34.3|漢の最盛期の皇帝|匈奴を攻撃し、儒学を官学とした。
+三国時代|中国|220|280|116|34|魏・呉・蜀が分立|漢の滅亡後に分裂し、のち晋が統一した。
+隋|中国|581|618|108.9|34.3|南北朝を統一|大運河を建設したが短命に終わり、唐に代わった。
+唐|東アジア|618|907|108.9|34.27|長安を都とした統一王朝|律令制を整え、国際色豊かな文化が栄えた。安史の乱で衰えた。
+安史の乱|中国|755|763|112.5|34.7|唐を揺るがした内乱|節度使の安禄山らが起こし、唐の衰退を早めた。
+宋|中国|960|1279|114.3|34.8|文治主義の王朝|開封を都とし、経済と文化が発達した。のちモンゴル帝国に滅ぼされた。
+元|中国|1271|1368|116.4|39.9|モンゴル人の王朝|フビライ=ハンが大都を都とした。のち明に倒された。
+フビライ=ハン|モンゴル|1215|1294|116.4|39.9|元の初代皇帝|モンゴル帝国の第5代皇帝で、日本遠征も行った。
+明|中国|1368|1644|116.4|39.9|漢人の王朝|洪武帝が建て、永楽帝のとき北京に遷都した。
+永楽帝|明|1360|1424|116.4|39.9|北京に遷都した皇帝|鄭和の南海遠征を命じた。
+鄭和の南海遠征|インド洋|1405|1433|118.8|32.1|明がインド洋へ派遣した艦隊|永楽帝の命でアフリカ東岸まで到達した。
+清|中国|1644|1912|116.4|39.9|満洲人の王朝|康熙帝のとき安定し、アヘン戦争で衰えた。
+康熙帝|清|1654|1722|116.4|39.9|清の全盛期の皇帝|三藩の乱を平定し、台湾を支配した。
+アヘン戦争|広州|1840|1842|113.3|23.1|清とイギリスの戦争|南京条約で香港島が割譲された。清の衰退を象徴する。
+太平天国|中国|1851|1864|118.8|32.1|洪秀全が起こした反乱|清を大きく揺るがした。
+辛亥革命|武昌|1911|1912|114.3|30.6|清を倒した革命|孫文らが中華民国を建てた。
+高句麗|朝鮮半島|-37|668|126.9|40|朝鮮北部の国|隋・唐と戦った。新羅と唐に滅ぼされた。
+新羅|朝鮮半島|-57|935|129.2|35.8|朝鮮半島を統一|唐と結んで高句麗と百済を滅ぼした。のち高麗が統一した。
+高麗|朝鮮半島|918|1392|126.5|37.9|朝鮮半島の王朝|モンゴル帝国の侵攻を受けた。のち朝鮮王朝に代わった。
+朝鮮王朝|朝鮮半島|1392|1910|127|37.6|儒教を重んじた王朝|ハングルが制定された。日本の併合で終わった。
+ヤマト政権|日本|300|645|135.8|34.5|大王を中心とする政権|古墳時代に勢力を広げた。のち律令国家が成立した。
+平安時代|日本|794|1185|135.77|35.01|京都に都が置かれた時代|貴族文化が栄えた。鎌倉幕府の成立で終わった。
+鎌倉幕府|日本|1185|1333|139.55|35.32|最初の武家政権|源頼朝が開いた。元寇を退けた。
+江戸幕府|日本|1603|1868|139.7|35.69|約260年続いた武家政権|徳川家康が開いた。明治維新で終わった。
+明治維新|日本|1868|1912|139.7|35.69|近代国家への改革|江戸幕府を倒し、新政府が近代化を進めた。
+アンコール朝|カンボジア|802|1431|103.87|13.41|クメール人の王朝|アンコール=ワットを建てた。
+ムハンマド|アラビア半島|570|632|39.83|21.42|イスラーム教の開祖|メッカで神の啓示を受け、メディナに移ってイスラーム共同体を築いた。
+イスラーム教|アラビア半島|610|2029|39.83|21.42|ムハンマドが開いた宗教|ウマイヤ朝とアッバース朝のもとで各地に広まった。
+ウマイヤ朝|西アジア|661|750|35.5|33.5|最初のイスラーム世襲王朝|ダマスクスを都とした。アッバース朝に倒された。
+アッバース朝|西アジア|750|1258|44.4|33.3|イスラーム帝国の黄金期|ウマイヤ朝を倒して成立し、バグダードを都とした。モンゴル帝国に滅ぼされた。
+バグダード|イラク|762|1258|44.37|33.31|アッバース朝の首都|「知恵の館」で学問が栄えた。モンゴル帝国の攻撃で陥落した。
+ファーティマ朝|エジプト|909|1171|31.24|30.04|シーア派の王朝|カイロを建設した。サラディンに倒された。
+十字軍|聖地|1096|1291|35.2|31.8|聖地奪回の遠征|教皇ウルバヌス2世が呼びかけた。ビザンツ帝国を救援する名目もあった。
+サラディン|エジプト|1137|1193|31.24|30.04|アイユーブ朝の建国者|十字軍からエルサレムを奪還した。
+モンゴル帝国|ユーラシア|1206|1368|102.8|47.2|史上最大級の陸上帝国|チンギス=ハンが建国した。アッバース朝を滅ぼし、元を建てた。
+チンギス=ハン|モンゴル|1162|1227|103|47.2|モンゴル帝国の創始者|モンゴル諸部族を統一した。
+ティムール朝|中央アジア|1370|1507|66.97|39.65|サマルカンドを都とした王朝|ティムールが建て、のちサファヴィー朝などに圧迫された。
+オスマン帝国|西アジア|1299|1922|28.98|41.01|三大陸にまたがる帝国|メフメト2世がコンスタンティノープルを征服した。スレイマン1世のとき最盛期。
+メフメト2世|オスマン帝国|1432|1481|28.98|41.01|ビザンツ帝国を滅ぼした皇帝|1453年にコンスタンティノープルを占領した。
+スレイマン1世|オスマン帝国|1494|1566|28.98|41.01|オスマン帝国の最盛期|ウィーンを包囲した。
+サファヴィー朝|イラン|1501|1736|51.68|32.65|シーア派を国教としたイランの王朝|イスファハーンを都とし、オスマン帝国と争った。
+クシュ王国|ヌビア|-1070|350|33.7|18.5|ナイル上流の王国|エジプト新王国の影響を受け、のちエジプトを支配した。
+アクスム王国|エチオピア|100|940|38.72|14.13|紅海貿易で栄えた王国|4世紀にキリスト教を受け入れた。
+ガーナ王国|西アフリカ|700|1200|-8|15.8|金と塩の交易で栄えた王国|サハラ縦断交易で栄え、のちマリ王国に取って代わられた。
+マリ王国|西アフリカ|1235|1600|-8|13|マンサ=ムーサで知られる王国|金の交易で栄えた。ガーナ王国の後継として発展し、ソンガイ王国に受け継がれた。
+ソンガイ王国|西アフリカ|1464|1591|-0.04|16.27|ニジェール川流域の大国|ガオを都とし、マリ王国の領土を継いだ。
+ジンバブエ|アフリカ南部|1100|1450|31.15|-20.27|石造遺跡で知られる王国|金の交易で栄えた。
+オルメカ文明|メソアメリカ|-1200|-400|-94.7|18|メソアメリカ最古の文明|巨石人頭像で知られる。のちマヤ文明に影響を与えた。
+マヤ文明|メソアメリカ|-2000|1500|-89.6|17.2|ゼロの概念と暦を持つ文明|ティカルなどの都市国家が栄えた。
+テオティワカン|メキシコ|-100|550|-98.84|19.69|巨大なピラミッドの都市|太陽のピラミッドが有名で、マヤ文明にも影響した。
+アステカ王国|メキシコ|1325|1521|-99.13|19.43|テノチティトランを都とした王国|コルテスに滅ぼされた。
+インカ帝国|アンデス|1438|1533|-71.97|-13.52|クスコを都とした帝国|文字を持たず、キープを用いた。ピサロに滅ぼされた。
+コロンブス|大西洋|1451|1506|-74.5|24.1|新大陸に到達した航海者|1492年にサン=サルバドル島に到着した。大航海時代を象徴する。
+アメリカ独立戦争|北米|1775|1783|-75.16|39.95|13植民地の独立戦争|1776年に独立宣言を出し、アメリカ合衆国が成立した。
+南北戦争|アメリカ|1861|1865|-77.04|38.9|奴隷制をめぐる内戦|北部が勝利し、奴隷が解放された。
+フランク王国|西ヨーロッパ|481|843|2.35|48.85|西ヨーロッパの中心となった王国|クローヴィスが建て、カール大帝のとき最大となった。
+カール大帝|フランク王国|742|814|6.08|50.78|西ローマ皇帝として戴冠|800年に教皇から帝冠を受けた。フランク王国の最盛期。
+神聖ローマ帝国|ドイツ|962|1806|11|50|ドイツ中心の帝国|オットー1世の戴冠に始まり、ナポレオンのときに消滅した。
+カノッサの屈辱|イタリア|1077|1077|10.45|44.6|皇帝が教皇に謝罪|皇帝ハインリヒ4世が教皇グレゴリウス7世に屈した。神聖ローマ帝国と教皇の対立を象徴する。
+ビザンツ帝国|東地中海|395|1453|28.98|41.01|東ローマ帝国|コンスタンティノープルを都とし、オスマン帝国に滅ぼされた。
+百年戦争|フランス|1337|1453|1|49|英仏の長期戦争|ジャンヌ=ダルクの活躍でフランスが勝った。
+ジャンヌ=ダルク|フランス|1412|1431|1.9|47.9|フランスを救った少女|百年戦争でオルレアンの包囲を破ったが、のち処刑された。
+ルネサンス|イタリア|1350|1600|11.25|43.77|古典文化を再評価した文化運動|フィレンツェで始まり、レオナルド=ダ=ヴィンチが活躍した。
+レオナルド=ダ=ヴィンチ|イタリア|1452|1519|11.25|43.77|ルネサンスの万能人|「モナ=リザ」を描いた。ルネサンスを代表する。
+宗教改革|ドイツ|1517|1648|12.65|51.87|教会の改革運動|ルターが免罪符を批判して始めた。
+ルター|ドイツ|1483|1546|12.65|51.87|宗教改革の指導者|1517年に九十五か条の論題を発表した。宗教改革を始めた。
+大航海時代|ヨーロッパ|1415|1650|-9.14|38.72|ヨーロッパ人の海外進出|ヴァスコ=ダ=ガマやコロンブスが航海した。
+ヴァスコ=ダ=ガマ|ポルトガル|1469|1524|-9.14|38.72|インド航路を開拓|1498年にカリカットに到達した。大航海時代の航海者。
+絶対王政|ヨーロッパ|1500|1789|2.12|48.8|王が強い権力を持つ体制|ルイ14世のフランスが代表例。
+ルイ14世|フランス|1638|1715|2.12|48.8|太陽王|ヴェルサイユ宮殿を造営した。絶対王政の象徴。
+産業革命|イギリス|1760|1840|-2.24|53.48|機械化による社会の変化|マンチェスターなどで工業化が進んだ。
+フランス革命|フランス|1789|1799|2.35|48.85|市民が王政を倒した革命|人権宣言を出し、ナポレオンの台頭につながった。
+ナポレオン|フランス|1769|1821|2.35|48.85|皇帝になった軍人|フランス革命後に権力を握り、ヨーロッパを征服した。
+ウィーン会議|オーストリア|1814|1815|16.37|48.21|ナポレオン後の秩序を協議|正統主義を原則とした。ナポレオンの没落後に開かれた。
+ヴァイキング|北ヨーロッパ|793|1066|10.4|59.9|北欧の海洋民|各地に進出し、ノルマンディー公国などを建てた。
+キエフ公国|東ヨーロッパ|882|1240|30.52|50.45|ロシア最初の国家|ギリシア正教を受け入れた。モンゴル帝国に滅ぼされた。
+モスクワ大公国|ロシア|1283|1547|37.62|55.75|ロシア統一の中心|イヴァン3世がモンゴルの支配から自立した。
+ピョートル1世|ロシア|1672|1725|30.32|59.94|西欧化を進めた皇帝|サンクトペテルブルクを建設した。
+第一次世界大戦|ヨーロッパ|1914|1918|4|50.5|総力戦となった世界大戦|サライェヴォ事件がきっかけで、ヴェルサイユ条約で終わった。
+ロシア革命|ロシア|1917|1917|30.32|59.94|帝政を倒した革命|レーニンらが政権を握り、ソビエト連邦の成立につながった。
+ソビエト連邦|ユーラシア|1922|1991|37.62|55.75|社会主義国家|冷戦でアメリカと対立した。1991年に解体した。
+第二次世界大戦|世界|1939|1945|19|52|最大の世界戦争|ナチス=ドイツのポーランド侵攻で始まり、日本の降伏で終わった。
+冷戦|世界|1947|1991|13.4|52.5|米ソの対立|ベルリンの壁が象徴だった。ソビエト連邦の解体で終わった。
+ベルリンの壁|ドイツ|1961|1989|13.4|52.52|東西ドイツを隔てた壁|冷戦の象徴で、1989年に崩壊した。
+国際連合|ニューヨーク|1945|2029|-73.97|40.75|国際平和のための機構|第二次世界大戦後に成立し、本部はニューヨークにある。`;
+function sampleTerms(){return SD.trim().split('\n').map(l=>{const a=l.split('|');return{id:uid(),name:a[0],region:a[1],start:+a[2],end:+a[3],short:a[6],detail:a[7]||'',memo:'',x:+a[4]+180,y:PY(+a[5]),placed:true}})}
+function libRows(q){q=(q||'').trim().toLowerCase();return S.terms.filter(t=>!q||((t.name||'')+' '+(t.region||'')+' '+(t.short||'')+' '+(t.detail||'')).toLowerCase().includes(q)).sort((a,b)=>a.start-b.start).map(t=>`<div class="li${t.placed?'':' off'}"><span>${esc(t.name)||'範囲'}<br><small>${yrs(t)}${t.placed?'':'　未配置'}</small></span><button data-a="tog" data-id="${t.id}" data-ic="${t.placed?'eye':'eyeoff'}" aria-label="${t.placed?'地図から外す':'地図に表示'}"></button><button data-a="show" data-id="${t.id}" data-ic="note" aria-label="詳細"></button></div>`).join('')||'<p class="m2">見つかりませんでした。</p>'}
+function libRefresh(){const l=$('#ll');if(l){l.innerHTML=libRows(window.libQ);fill(l);$('#lc').textContent=l.querySelectorAll('.li').length+'件'}else openLib()}
+function openLib(){panel(`<h2>用語庫</h2><input id="lq" type="search" placeholder="用語を検索（名前・説明・地域）" value="${esc(window.libQ||'')}"><p class="m2" id="lc"></p><div id="ll"></div>`);libRefresh()}
+let lyK='';
+function layoutM(){const v=S.view;if(!v)return;const gs=[...document.querySelectorAll('#mk .m')],key=v.k.toFixed(2)+'|'+gs.length+'|'+S.year;if(key===lyK)return;lyK=key;
+ const it=gs.map(g=>{const t=g.querySelector('text');return{g,t,x:+g.dataset.x*v.k,y:+g.dataset.y*v.k,w:(t?t.textContent.length*15:0)+26,dy:0}}).sort((a,b)=>a.x-b.x||a.y-b.y),pl=[];
+ it.forEach(o=>{let dy=0;for(let n=0;n<60;n++){const y0=o.y+dy-12,y1=o.y+dy+12;if(pl.some(p=>o.x<p.x1&&o.x+o.w>p.x0&&y0<p.y1&&y1>p.y0))dy+=22;else break}o.dy=dy;pl.push({x0:o.x,x1:o.x+o.w,y0:o.y+dy-12,y1:o.y+dy+12});
+  if(o.t){o.t.setAttribute('y',5+dy);const old=o.g.querySelector('.ld');if(old)old.remove();if(dy)o.g.insertBefore(mk('path',{class:'ld',d:'M0 0V'+dy+'H9',fill:'none',stroke:'var(--tx)','stroke-width':1,opacity:.45}),o.t)}})}
 function updImg(o){const el=$('[data-i="'+o.id+'"]');if(el){el.setAttribute('x',o.x);el.setAttribute('y',o.y);el.setAttribute('width',o.w);el.setAttribute('height',o.h)}const r=$('.sr');if(r){r.setAttribute('x',o.x);r.setAttribute('y',o.y);r.setAttribute('width',o.w);r.setAttribute('height',o.h)}document.querySelectorAll('.rh').forEach(c=>{const i=+c.dataset.c;c.setAttribute('cx',o.x+(i===1||i===2?o.w:0));c.setAttribute('cy',o.y+(i>=2?o.h:0))})}
 function showPend(){$('#ars .pa')?.remove();$('#hnd .pm')?.remove();if(pendPoint){const g=marker('t','pend',pendPoint.x,pendPoint.y,'',pendPoint.c);g.classList.add('pm');g.append(mk('circle',{r:14,fill:'none',stroke:'#111','stroke-width':2,'stroke-dasharray':'4 3'}));$('#hnd').append(g);const v=S.view;g.setAttribute('transform','translate('+pendPoint.x+' '+pendPoint.y+') scale('+1/v.k+')')}if(!pendArea)return;$('#ars').append(mk('path',{class:'pa',d:dOf(pendArea.p)+'Z',fill:pendArea.c,'fill-opacity':pendArea.a,stroke:'#111','stroke-width':2,'stroke-dasharray':'6 4','vector-effect':'non-scaling-stroke','pointer-events':'none'}))}
 function finishArea(c){if(mode==='sel')return finishSel(c);if(c.p.length<8)return toast('もう少し大きく囲んでください');const k=S.view.k,q=[c.p[0]];c.p.forEach(a=>{const l=q[q.length-1];if(Math.hypot(a[0]-l[0],a[1]-l[1])>3/k)q.push(a)});if(q.length<4)return toast('もう少し大きく囲んでください');
  const sh=Math.floor(q[0][0]/360)*360;if(sh)q.forEach(a=>a[0]-=sh);const cx=nx(q.reduce((s,a)=>s+a[0],0)/q.length),cy=q.reduce((s,a)=>s+a[1],0)/q.length;pendArea={p:q,c:'#3b82f6',a:.35};const v=S.view,sx=v.x+cx*v.k,lim=svg.clientWidth-360;if(sx>lim-40){v.x-=sx-lim/2;setView()}pendPoint=null;showPend();openForm(null,[cx,cy])}
-const ekey=()=>Math.floor(S.year/50)*50;
+const ekey=()=>S.year;
 const era=()=>S.eras[ekey()]||(S.eras[ekey()]={strokes:[],images:[],notes:[]});
 const T=id=>S.terms.find(t=>t.id===id);
 function save(){if(!PID)return;clearTimeout(st);st=setTimeout(flush,400)}
 function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2400)}
 function snap(){const e=era();undo.push({k:ekey(),d:{strokes:[...e.strokes],images:e.images.map(o=>({...o})),notes:e.notes.map(o=>({...o}))}});if(undo.length>40)undo.shift()}
 /* 地図 */
-function idb(){return window._db||(window._db=new Promise((res,rej)=>{const r=indexedDB.open('whmap',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))}
-async function idbGet(k){try{const d=await idb();return await new Promise(res=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)})}catch(e){return null}}
-async function idbSet(k,v){const d=await idb();return new Promise((res,rej)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})}
-async function idbDel(k){const d=await idb();return new Promise(res=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').delete(k);t.oncomplete=()=>res()})}
+function idb(){return window._db||(window._db=new Promise((res,rej)=>{const r=indexedDB.open('whmap',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>{const d=r.result;d.onclose=d.onversionchange=()=>{window._db=null};res(d)};r.onerror=()=>{window._db=null;rej(r.error)}}))}
+async function idbRun(f){let err;for(let i=0;i<2;i++){try{const d=await idb();return await f(d)}catch(e){err=e;window._db=null}}throw err}
+async function idbGet(k){try{return await idbRun(d=>new Promise((res,rej)=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}))}catch(e){return null}}
+async function idbSet(k,v){return idbRun(d=>new Promise((res,rej)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error||new Error('abort'))}))}
+async function idbDel(k){try{await idbRun(d=>new Promise((res,rej)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').delete(k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)}))}catch(e){}}
 function setLand(a){const g=$('#land'),f=document.createDocumentFragment();g.innerHTML='';a.forEach(d=>f.append(mk('path',{d})));g.append(f)}
 function loadScript(u){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=u;s.onload=res;s.onerror=rej;document.head.append(s)})}
 async function upgradeLand(){try{const c=await idbGet('land4');if(c){setLand(c);return}
@@ -279,15 +476,15 @@ function marker(kind,id,x,y,label,col){const g=mk('g',{class:'m','data-k':kind,'
  g.append(mk('circle',{r:18,fill:'transparent'}));
  g.append(kind==='t'?mk('circle',{r:6,fill:col||'var(--ac2)',stroke:'#fff','stroke-width':1.5}):mk('rect',{x:-5,y:-5,width:10,height:10,fill:'var(--ac)',stroke:'#fff','stroke-width':1.5}));
  const t=mk('text',{x:10,y:5});t.textContent=label;g.append(t);return g}
-function render(){panEnd();const e=era(),im=$('#imgs'),sk=$('#strk'),m=$('#mk');im.innerHTML=sk.innerHTML=m.innerHTML='';
+function render(){panEnd();lyK='';const e=era(),im=$('#imgs'),sk=$('#strk'),m=$('#mk');im.innerHTML=sk.innerHTML=m.innerHTML='';const bg=$('#big');bg.innerHTML='';
  e.images.forEach(o=>{im.append(mk('image',{href:o.src,x:o.x,y:o.y,width:o.w,height:o.h,'data-i':o.id,preserveAspectRatio:'none'}));
   if(sel===o.id||SEL.i.has(o.id))im.append(mk('rect',{class:sel===o.id?'sr':'sg',x:o.x,y:o.y,width:o.w,height:o.h,fill:'none',stroke:'var(--ac)','stroke-width':2,'stroke-dasharray':'6 4','vector-effect':'non-scaling-stroke','pointer-events':'none'}))});
- e.strokes.forEach(s=>{if(SEL.s.has(s.id))sk.append(mk('path',{d:dOf(s.p),stroke:'#3b82f6','stroke-width':s.w+8/S.view.k,opacity:.35,fill:'none','stroke-linecap':'round','stroke-linejoin':'round','pointer-events':'none'}));sk.append(mk('path',{d:dOf(s.p),stroke:s.c,'stroke-width':s.w,opacity:s.o??1,fill:'none','stroke-linecap':'round','stroke-linejoin':'round','data-s':s.id,'pointer-events':'none'}))});
- const vis=S.terms.filter(t=>t.placed&&t.start<=S.year&&S.year<=t.end),arl=$('#ars');arl.innerHTML='';vis.forEach(t=>{if(t.area)arl.append(mk('path',{class:'ar','data-id':t.id,d:dOf(t.area.p)+'Z',fill:t.area.c,'fill-opacity':t.area.a,stroke:t.area.c,'stroke-opacity':.9,'stroke-width':1.5,'vector-effect':'non-scaling-stroke','stroke-linejoin':'round'}));if(t.name||!t.area)m.append(marker('t',t.id,t.x,t.y,t.name,t.c))});
+ e.strokes.forEach(s=>{const tg=xw(s.p)>150?bg:sk;if(SEL.s.has(s.id))tg.append(mk('path',{d:dOf(s.p),stroke:'#3b82f6','stroke-width':s.w+8/S.view.k,opacity:.35,fill:'none','stroke-linecap':'round','stroke-linejoin':'round','pointer-events':'none'}));tg.append(mk('path',{d:dOf(s.p),stroke:s.c,'stroke-width':s.w,opacity:s.o??1,fill:'none','stroke-linecap':'round','stroke-linejoin':'round','data-s':s.id,'pointer-events':'none'}))});
+ const vis=S.terms.filter(t=>t.placed&&t.start<=PE()&&t.end>=S.year),arl=$('#ars');arl.innerHTML='';vis.forEach(t=>{if(t.area)arl.append(mk('path',{class:'ar','data-id':t.id,d:dOf(t.area.p)+'Z',fill:t.area.c,'fill-opacity':t.area.a,stroke:t.area.c,'stroke-opacity':.9,'stroke-width':1.5,'vector-effect':'non-scaling-stroke','stroke-linejoin':'round'}));if(t.name||!t.area)m.append(marker('t',t.id,t.x,t.y,t.name,t.c))});
  e.notes.forEach(n=>m.append(marker('n',n.id,n.x,n.y,(n.text||'（空の注釈）').slice(0,16))));
  $('#imgbar').style.display=sel?'flex':'none';const hn=$('#hnd');hn.innerHTML='';const so=sel&&e.images.find(i=>i.id===sel);if(so)[[so.x,so.y],[so.x+so.w,so.y],[so.x+so.w,so.y+so.h],[so.x,so.y+so.h]].forEach((c,i)=>hn.append(mk('circle',{class:'rh','data-c':i,cx:c[0],cy:c[1],r:15/S.view.k,fill:'#fff',stroke:'#111','stroke-width':2,'vector-effect':'non-scaling-stroke'})));showPend();setView()}
 function setView(){const v=S.view;if(!v)return;const W=svg.clientWidth,H=svg.clientHeight;if(W){v.k=Math.min(400,Math.max(v.k,Math.min(W/360,H/210)*.7));const mw=360*v.k,mh=210*v.k;{const n=Math.floor((W/2-v.x)/v.k/360)*360;if(n)v.x+=n*v.k}v.y=mh<H?(H-mh)/2-40*v.k:Math.min(-40*v.k,Math.max(H-250*v.k,v.y));const wl=-v.x/v.k,wr=(W-v.x)/v.k;[['#ucL',wl<0],['#ulL',wl<0],['#ucR',wr>360],['#ulR',wr>360]].forEach(([s,f])=>$(s).style.display=f?'':'none');const m=v.k/(W/360);$('#zv').textContent='×'+(m<10?m.toFixed(1):Math.round(m))}const tr=`translate(${v.x} ${v.y}) scale(${v.k})`;$('#world').setAttribute('transform',tr);$('#bw').setAttribute('transform',tr);
- document.querySelectorAll('.m').forEach(g=>g.setAttribute('transform',`translate(${g.dataset.x} ${g.dataset.y}) scale(${1/v.k})`));document.querySelectorAll('.rh').forEach(c=>c.setAttribute('r',15/v.k));save()}
+ document.querySelectorAll('.m').forEach(g=>g.setAttribute('transform',`translate(${g.dataset.x} ${g.dataset.y}) scale(${1/v.k})`));document.querySelectorAll('.rh').forEach(c=>c.setAttribute('r',15/v.k));layoutM();save()}
 function initView(){const W=svg.clientWidth,H=svg.clientHeight,k=W/200;S.view={k,x:W/2-(40+180)*k,y:H/2-136*k}}
 function zoomAt(px,py,f){panEnd();const v=S.view,k=Math.max(Math.min(svg.clientWidth/360,svg.clientHeight/210)*.7,Math.min(400,v.k*f)),wx=(px-v.x)/v.k,wy=(py-v.y)/v.k;v.k=k;v.x=px-wx*k;v.y=py-wy*k;setView()}
 $('#zi').onclick=()=>zoomAt(svg.clientWidth/2,svg.clientHeight/2,1.4);$('#zo').onclick=()=>zoomAt(svg.clientWidth/2,svg.clientHeight/2,1/1.4);
@@ -309,16 +506,17 @@ svg.addEventListener('pointerdown',e=>{if(mom){cancelAnimationFrame(mom);mom=0}p
  if(ptrs.size>2)return;
  const[px,py]=pt(e),w=wp(e),draws=(mode==='pen'||mode==='hl'||mode==='area'||mode==='sel'||mode==='erase')&&!(e.pointerType==='touch'&&penSeen);
  tap={t:e.target,x:e.clientX,y:e.clientY,moved:false,act:draws?(mode==='hl'||mode==='area'||mode==='sel'?'pen':mode):'move',sx:px,sy:py,v0:{...S.view}};vs=[];clearTimeout(lpT);if(tap.act==='move'&&mode==='move'){const tt=tap;lpT=setTimeout(()=>longPress(tt),550)}
- if(tap.act==='pen'){const ar=mode==='area'||mode==='sel',hl=mode==='hl',ww=ar?2/S.view.k:+$('#wd').value*(hl?4:1)/S.view.k,o=hl?.35:1,el=mk('path',{stroke:ar?'#111':color,'stroke-width':ww,opacity:o,fill:ar?'rgba(0,0,0,.08)':'none','stroke-dasharray':ar?(6/S.view.k)+' '+(4/S.view.k):'none','stroke-linecap':'round','stroke-linejoin':'round'});$('#strk').append(el);cur={id:uid(),c:color,w:ww,o,area:ar,p:[w.map(n=>+n.toFixed(4))],el};cur.d='M'+cur.p[0][0]+' '+cur.p[0][1];el.setAttribute('d',cur.d+'l.001 0')}
+ if(SEL.s.size+SEL.i.size+SEL.n.size&&((tap.act==='move'&&mode==='move')||(mode==='sel'&&tap.act==='pen'))){const bx=selBox();if(bx&&inBox(w,bx,14/S.view.k)){tap.grp={w0:w,orig:snapSel()};tap.act='grp'}}
+ if(tap.act==='pen'){const ar=mode==='area'||mode==='sel',hl=mode==='hl',ww=ar?2/S.view.k:+$('#wd').value*(hl?4:1)/S.view.k,o=hl?.35:1,el=mk('path',{stroke:ar?'#111':color,'stroke-width':ww,opacity:o,fill:ar?'rgba(0,0,0,.08)':'none','stroke-dasharray':ar?(6/S.view.k)+' '+(4/S.view.k):'none','stroke-linecap':'round','stroke-linejoin':'round'});$('#big').append(el);cur={id:uid(),c:color,w:ww,o,area:ar,p:[w.map(n=>+n.toFixed(4))],el};cur.d='M'+cur.p[0][0]+' '+cur.p[0][1];el.setAttribute('d',cur.d+'l.001 0')}
  else if(tap.act==='erase')eraseAt(w,tap);
- else if(mode==='move'){const rh=e.target.closest&&e.target.closest('.rh'),so=sel&&era().images.find(i=>i.id===sel);if(rh&&so){const c=+rh.dataset.c,cx=c===1||c===2,cy=c>=2;tap.rs={o:so,cx,cy,ax:cx?so.x:so.x+so.w,ay:cy?so.y:so.y+so.h,w0:so.w,h0:so.h};tap.img=tap.rs}const im=rh?null:e.target.closest&&e.target.closest('[data-i]');if(im){const o=era().images.find(i=>i.id===im.dataset.i);tap.img={o,ox:w[0]-o.x,oy:w[1]-o.y};if(sel!==o.id){sel=o.id;resetSel();render()}}}
+ else if(mode==='move'&&!tap.grp){const rh=e.target.closest&&e.target.closest('.rh'),so=sel&&era().images.find(i=>i.id===sel);if(rh&&so){const c=+rh.dataset.c,cx=c===1||c===2,cy=c>=2;tap.rs={o:so,cx,cy,ax:cx?so.x:so.x+so.w,ay:cy?so.y:so.y+so.h,w0:so.w,h0:so.h};tap.img=tap.rs}const im=rh?null:e.target.closest&&e.target.closest('[data-i]');if(im){const o=era().images.find(i=>i.id===im.dataset.i);tap.img={o,ox:w[0]-o.x,oy:w[1]-o.y};if(sel!==o.id){sel=o.id;resetSel();render()}}}
 });
 svg.addEventListener('pointermove',e=>{
  if(!ptrs.has(e.pointerId))return;window.LE=e.timeStamp;ptrs.set(e.pointerId,pt(e));
  if(gest){const[a,b]=[...ptrs.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1])||1,c=[(a[0]+b[0])/2,(a[1]+b[1])/2],v0=g0.v,k=Math.max(Math.min(svg.clientWidth/360,svg.clientHeight/210)*.7,Math.min(400,v0.k*d/g0.d)),wx=(g0.c[0]-v0.x)/v0.k,wy=(g0.c[1]-v0.y)/v0.k;panStart();pinchTo({k,x:c[0]-wx*k,y:c[1]-wy*k});return}
  if(!tap)return;const[px,py]=pt(e),w=wp(e);
  if(tap.lpDone)return;if(Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>6){tap.moved=true;clearTimeout(lpT)}
- if(tap.act==='pen'&&cur){const L=e.getCoalescedEvents?e.getCoalescedEvents():[];(L.length?L:[e]).forEach(c=>{const q=wp(c);if(isFinite(q[0])&&isFinite(q[1])){const a=+q[0].toFixed(4),b2=+q[1].toFixed(4);cur.p.push([a,b2]);cur.d+='L'+a+' '+b2}});cur.el.setAttribute('d',cur.d)}
+ if(tap.grp){if(tap.moved)moveSel(tap,w)}else if(tap.act==='pen'&&cur){const L=e.getCoalescedEvents?e.getCoalescedEvents():[];(L.length?L:[e]).forEach(c=>{const q=wp(c);if(isFinite(q[0])&&isFinite(q[1])){const a=+q[0].toFixed(4),b2=+q[1].toFixed(4);cur.p.push([a,b2]);cur.d+='L'+a+' '+b2}});cur.el.setAttribute('d',cur.d)}
  else if(tap.act==='erase')eraseAt(w,tap);
  else if(tap.rs){const R=tap.rs,o=R.o;if(!tap.moved)return;if(!tap.snapped){snap();tap.snapped=1}const sx=R.cx?1:-1,sy=R.cy?1:-1,s=Math.max(.05,Math.max((w[0]-R.ax)*sx/R.w0,(w[1]-R.ay)*sy/R.h0));o.w=R.w0*s;o.h=R.h0*s;o.x=R.cx?R.ax:R.ax-o.w;o.y=R.cy?R.ay:R.ay-o.h;updImg(o)}
  else if(tap.img&&tap.moved){if(!tap.snapped){const o=tap.img.o;snap();tap.snapped=1}const o=tap.img.o;o.x=w[0]-tap.img.ox;o.y=w[1]-tap.img.oy;updImg(o)}
@@ -375,23 +573,22 @@ const closePanel=()=>{pendArea=null;pendPoint=null;showPend();if(editId){editId=
 const yrs=t=>yl(t.start)+'〜'+yl(t.end);
 function openTerm(id,keep){const t=T(id);if(!t)return;if(!keep)tHist=[];curTerm=id;PKn=true;panel(`<h2>${esc(t.name)||'範囲'}</h2><p class="m2">${yrs(t)}　／　${esc(t.region)||'地域未設定'}</p><p><b>${lk(t.short,id)}</b></p><p style="white-space:pre-wrap">${lk(t.detail,id)}</p>${(t.imgs||[]).map(s=>'<img class="ti" src="'+s+'">').join('')}${t.memo?`<p class="m2">自分のメモ</p><p style="white-space:pre-wrap">${lk(t.memo,id)}</p>`:''}
 <div class="row">${tHist.length?'<button data-a="back" data-ic="undo" aria-label="前の用語に戻る"></button>':''}<button data-a="edit" data-id="${id}" data-ic="edit" aria-label="編集"></button><button data-a="move" data-id="${id}" data-ic="target" aria-label="位置を変える"></button><button data-a="off" data-id="${id}" data-ic="eyeoff" aria-label="地図から外す"></button><button data-a="del" data-id="${id}" data-ic="trash" aria-label="用語を削除"></button><button data-a="close" data-ic="close" aria-label="閉じる"></button></div>`)}
-function openForm(id,w){editId=id;formImgs=id&&T(id).imgs?[...T(id).imgs]:[];const t=id?T(id):{name:'',region:'',start:Math.floor(S.year/50)*50,end:Math.floor(S.year/50)*50+100,short:'',detail:'',memo:''};
+function openForm(id,w){editId=id;formImgs=id&&T(id).imgs?[...T(id).imgs]:[];const t=id?T(id):{name:'',region:'',start:S.year,end:Math.max(PE(),S.year+50),short:'',detail:'',memo:''};
  panel(`<h2>${id?'用語を編集':'用語を登録'}</h2><div class="f"><label>用語名</label><input id="f-n" value="${esc(t.name)}"><label>色${AA(id)?'と濃さ':''}</label><input id="f-c" type="color" value="${CC(id).c}">${AA(id)?`<input id="f-a" type="range" min="0.1" max="0.8" step="0.05" value="${AA(id).a}">`:''}<label>地域</label><input id="f-r" value="${esc(t.region)}">
 <label>開始年（紀元前はマイナス）</label><input id="f-s" type="number" value="${t.start}"><label>終了年</label><input id="f-e" type="number" value="${t.end}">
 <label>簡潔な説明</label><input id="f-h" value="${esc(t.short)}"><label>詳細な解説</label><textarea id="f-d" rows="4">${esc(t.detail)}</textarea><label>補足メモ</label><textarea id="f-m" rows="3">${esc(t.memo)}</textarea><label>画像</label><div id="f-imgs"></div><button data-a="timg" data-ic="image" aria-label="画像を追加"></button></div>
 <div class="row"><button class="on" data-a="fsave" data-id="${id||''}" data-x="${w?w[0]:''}" data-y="${w?w[1]:''}" data-ic="check" aria-label="保存"></button><button data-a="close" data-ic="close" aria-label="キャンセル"></button></div>`)}
 function openNote(id){const n=era().notes.find(x=>x.id===id);if(!n)return;panel(`<h2>注釈</h2><div class="f"><textarea id="nt" rows="5">${esc(n.text)}</textarea></div><div class="row"><button class="on" data-a="nsave" data-id="${id}" data-ic="check" aria-label="保存"></button><button data-a="ndel" data-id="${id}" data-ic="trash" aria-label="削除"></button><button data-a="close" data-ic="close" aria-label="閉じる"></button></div>`)}
-function openLib(){panel(`<h2>用語庫</h2><p class="m2">登録した用語の一覧です。地図から外した用語もここに残ります。</p>${S.terms.map(t=>`<div class="li${t.placed?'':' off'}"><span>${esc(t.name)||'範囲'}<br><small>${yrs(t)}${t.placed?'':'　未配置'}</small></span><button data-a="tog" data-id="${t.id}" data-ic="${t.placed?'eye':'eyeoff'}" aria-label="${t.placed?'地図から外す':'地図に表示'}"></button><button data-a="show" data-id="${t.id}" data-ic="note" aria-label="詳細"></button></div>`).join('')||'<p>まだ用語がありません。</p>'}<div class="row"><button data-a="close" data-ic="close" aria-label="閉じる"></button></div>`)}
 function openIO(){panel(`<h2>データ</h2><p class="m2">書き出すとJSONが下の欄に表示され、コピーされます。読み込みは既存の内容に追加され、上書きしません。</p><textarea id="io" rows="9"></textarea><div class="row"><button data-a="exp" data-ic="download" aria-label="書き出す"></button><button data-a="imp" data-ic="upload" aria-label="欄の内容を読み込む"></button><button data-a="file" data-ic="folder" aria-label="ファイルを選ぶ"></button><button data-a="close" data-ic="close" aria-label="閉じる"></button></div>`)}
-$('#blib').onclick=openLib;$('#bio').onclick=openIO2;
+$('#blib').onclick=()=>{window.libQ='';openLib()};$('#panel').addEventListener('input',e=>{if(e.target.id==='lq'){window.libQ=e.target.value;libRefresh()}});$('#bio').onclick=openIO2;
 function mergeIn(d){if(d.ver!==2){const f=y=>PY(90-y);(d.terms||[]).forEach(t=>{t.y=f(t.y);if(t.area)t.area.p=t.area.p.map(a=>[a[0],f(a[1])])});for(const k in d.eras||{}){const e=d.eras[k];(e.strokes||[]).forEach(s=>s.p=s.p.map(a=>[a[0],f(a[1])]));(e.images||[]).forEach(o=>o.y=f(o.y));(e.notes||[]).forEach(o=>o.y=f(o.y))}}let n=0;(d.terms||[]).forEach(t=>{if(!T(t.id)){S.terms.push(t);n++}});
- for(const k in d.eras||{}){const e=S.eras[k]||(S.eras[k]={strokes:[],images:[],notes:[]}),s=d.eras[k];
+ for(const k in d.eras||{}){const kk=snapY(+k),e=S.eras[kk]||(S.eras[kk]={strokes:[],images:[],notes:[]}),s=d.eras[k];
   ['strokes','images','notes'].forEach(f=>(s[f]||[]).forEach(o=>{if(!e[f].some(x=>x.id===o.id)){e[f].push(o);n++}}))}
  render();save();return n}
 const act={close:()=>{if(PK&&tHist.length)act.back();else closePanel()},
  edit:id=>openForm(id),move:id=>{relocating=id;closePanel();relocating=id;hint()},show:id=>openTerm(id),
  off:id=>{T(id).placed=false;closePanel();render();save();toast('地図から外しました（用語庫に残っています）')},
- tog:id=>{const t=T(id);t.placed=!t.placed;if(t.placed&&!(t.start<=S.year&&S.year<=t.end)){setYear(S.year<t.start?Math.ceil(t.start/50)*50:Math.floor(t.end/50)*50);toast(yl(S.year)+'に移動しました')}else render();save();openLib()},
+ tog:id=>{const t=T(id);t.placed=!t.placed;if(t.placed&&!(t.start<=PE()&&t.end>=S.year)){setYear(yearIn(t));toast(yl(S.year)+'に移動しました')}else render();save();libRefresh()},
  place:id=>{const v=S.view,t=T(id);t.placed=true;if(!t.area){t.x=(svg.clientWidth/2-v.x)/v.k;t.y=(svg.clientHeight/2-v.y)/v.k}render();save();openLib()},
  del:(id,b)=>{if(!b.dataset.c){b.dataset.c=1;b.classList.add('warn');toast('もう一度押すと削除します');return}S.terms=S.terms.filter(t=>t.id!==id);closePanel();render();save()},
  fsave:(id,b)=>{const n=$('#f-n').value.trim();if(!n&&!AA(id))return toast('用語名を入力してください');let s=parseInt($('#f-s').value),e=parseInt($('#f-e').value);if(isNaN(s))s=S.year;if(isNaN(e))e=s;if(e<s)[s,e]=[e,s];
@@ -403,8 +600,11 @@ const act={close:()=>{if(PK&&tHist.length)act.back();else closePanel()},
  jump:id=>{tHist.push(curTerm);openTerm(id,true);$('#panel').scrollTop=0;const g=$('#panel .pg');if(g)g.classList.add('push')},back:()=>{const id=tHist.pop();if(id){openTerm(id,true);$('#panel').scrollTop=0;const g=$('#panel .pg');if(g)g.classList.add('push')}},
  timg:()=>tfile.click(),timgdel:i=>{formImgs.splice(+i,1);thumbs()},
  savef:async()=>{const j=JSON.stringify({v:1,ver:2,terms:S.terms,eras:S.eras}),d=new Date(),p2=n=>String(n).padStart(2,'0'),f='世界史マップ_'+d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())+'.json';
- try{const dl=await window.claude?.use('downloads');if(!dl)throw{code:'unavailable'};await dl.save({filename:f,data:j});toast('保存しました')}
- catch(e){if(e&&e.code==='declined')return;panel('<h2>データ</h2><p class="m2">この画面ではファイル保存を使えませんでした。下の内容をコピーして、メモなどに保存してください。</p><textarea id="io" rows="10" readonly></textarea>');const t=$('#io');t.value=j;t.select();try{navigator.clipboard.writeText(j)}catch(x){}}},
+ const fb=()=>{panel('<h2>データ</h2><p class="m2">この環境ではファイルに直接保存できませんでした。下の内容をコピーして、メモなどに保存してください。</p><textarea id="io" rows="10" readonly></textarea>');const t=$('#io');t.value=j;t.select();try{navigator.clipboard.writeText(j)}catch(x){}};
+ try{if(window.claude&&window.claude.use){const dl=await window.claude.use('downloads');if(dl){await dl.save({filename:f,data:j});toast('保存しました');return}}}catch(e){if(e&&e.code==='declined')return}
+ try{const file=new File([j],f,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:f});return}}catch(e){if(e&&e.name==='AbortError')return}
+ fb()},
+ addsample:()=>{const have=new Set(S.terms.map(t=>t.name)),add=sampleTerms().filter(t=>!have.has(t.name));S.terms.push(...add);render();save();toast(add.length+'件の用語を追加しました')},
  exp:()=>{const j=JSON.stringify({v:1,terms:S.terms,eras:S.eras}),io=$('#io');io.value=j;io.select();try{navigator.clipboard.writeText(j).then(()=>toast('コピーしました。メモアプリなどに保存してください'),()=>toast('欄の内容を全選択してコピーしてください'))}catch(e){toast('欄の内容を全選択してコピーしてください')}},
  imp:()=>{try{const n=mergeIn(JSON.parse($('#io').value));toast(n+'件を追加しました')}catch(e){toast('読み込めません。データの形式を確認してください')}},
  file:()=>$('#jf').click()};
@@ -412,13 +612,20 @@ $('#panel').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if
 $('#panel').addEventListener('input',e=>{const i=e.target.id;if(i!=='f-c'&&i!=='f-a')return;const c=$('#f-c').value,a=$('#f-a')?+$('#f-a').value:1;if(pendArea){pendArea.c=c;pendArea.a=a;showPend()}else if(pendPoint){pendPoint.c=c;showPend()}else if(editId){const t=T(editId);if(t.area){const p=$('.ar[data-id="'+editId+'"]');if(p){p.setAttribute('fill',c);p.setAttribute('stroke',c);p.setAttribute('fill-opacity',a)}}else{const d=$('.m[data-id="'+editId+'"] circle:nth-of-type(2)');if(d)d.setAttribute('fill',c)}}});
 $('#jf').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const r=new FileReader();r.onload=()=>{try{toast(mergeIn(JSON.parse(r.result))+'件を追加しました')}catch(x){toast('読み込めません。データの形式を確認してください')}};r.readAsText(f)};
 /* 年代スライダー */
-const MIN=-3000,MAX=2050,TP=22,pos=y=>`calc(${TP}px + (100% - ${2*TP}px) * ${(y-MIN)/(MAX-MIN)})`;
-for(let y=MIN;y<=MAX;y+=50){const l=y%500===0,d=document.createElement('div');d.className='tk'+(l?' l':'');d.style.top=pos(y);$('#trk').append(d);if(l){const s=document.createElement('div');s.className='tl';s.style.top=pos(y);s.textContent=y<0?'前'+(-y):y;$('#trk').append(s)}}
-function setYear(y){S.year=Math.max(MIN,Math.min(MAX,Math.round(y/50)*50));$('#hd').style.top=pos(S.year);$('#yl').innerHTML=ylH(S.year);sel=null;resetSel();render()}
-const yr=$('#yr');let yd=false;const fromY=e=>{const r=$('#trk').getBoundingClientRect();return MIN+Math.max(0,Math.min(1,(e.clientY-r.top-TP)/(r.height-2*TP)))*(MAX-MIN)};
-yr.onpointerdown=e=>{yd=true;yr.setPointerCapture(e.pointerId);setYear(fromY(e))};
+const YRS=[];[[-3000,-1000,250],[-1000,1000,100],[1000,1500,50],[1500,1800,25],[1800,1900,10],[1900,2025,5]].forEach(([a,b,st])=>{for(let y=a;y<b;y+=st)YRS.push(y)});YRS.push(2025);
+const NY=YRS.length,TP=22,pos=i=>`calc(${TP}px + (100% - ${2*TP}px) * ${i/(NY-1)})`;
+const snapY=y=>{let b=0,d=1e9;for(let i=0;i<NY;i++){const e=Math.abs(YRS[i]-y);if(e<d){d=e;b=i}}return YRS[b]};
+const idxOf=y=>YRS.indexOf(snapY(y));
+const PE=()=>{const i=YRS.indexOf(S.year);return i>=0&&i<NY-1?YRS[i+1]-1:2029};
+const yearIn=t=>{const p=YRS.filter(y=>y<=t.start);return p.length?p[p.length-1]:YRS[0]};
+const MAJ=new Set([-3000,-2000,-1000,0,500,1000,1500,1800,1900,2000,2025]);
+YRS.forEach((y,i)=>{const l=MAJ.has(y),d=document.createElement('div');d.className='tk'+(l?' l':'');d.style.top=pos(i);$('#trk').append(d);if(l){const s=document.createElement('div');s.className='tl';s.style.top=pos(i);s.textContent=y<0?'前'+(-y):y;$('#trk').append(s)}});
+function setYear(y){S.year=snapY(y);$('#hd').style.top=pos(idxOf(S.year));$('#yl').innerHTML=ylH(S.year);sel=null;resetSel();render()}
+const yr=$('#yr');let yd=false;const fromY=e=>{const r=$('#trk').getBoundingClientRect();return YRS[Math.round(Math.max(0,Math.min(1,(e.clientY-r.top-TP)/(r.height-2*TP)))*(NY-1))]};
+$('#yl').onclick=()=>$('#yr').classList.toggle('col');
+yr.onpointerdown=e=>{if(e.target.closest('#yl'))return;yd=true;yr.setPointerCapture(e.pointerId);setYear(fromY(e))};
 yr.onpointermove=e=>{if(yd)setYear(fromY(e))};
-const yend=()=>{if(!yd)return;yd=false;setYear(Math.round(S.year/50)*50);save()};
+const yend=()=>{if(!yd)return;yd=false;setYear(S.year);save()};
 yr.onpointerup=yend;yr.onpointercancel=yend;
 /* 起動 */
 requestAnimationFrame(()=>{if(!S.view)initView();setYear(S.year);hint()});
@@ -438,6 +645,7 @@ selbar.onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dat
 const ctx=document.createElement('div');ctx.id='ctx';$('#app').append(ctx);document.addEventListener('pointerdown',e=>{if(!e.target.closest('#ctx'))hideCtx()},true);
 const menu=document.createElement('div');menu.id='menu';$('#app').append(menu);
 menu.onclick=async e=>{const b=e.target.closest('[data-m2]');if(!b)return;const a=b.dataset.m2,id=b.dataset.id;
+ if(a==='theme'){setTheme(b.dataset.t);return showMenu()}
  if(a==='open')return openProject(id);
  if(a==='ren'){ren=id;return showMenu()}
  if(a==='rnok'){const l=(await idbGet('plist'))||[],p=l.find(x=>x.id===id);if(p){p.name=$('#rn').value.trim()||'無題';await idbSet('plist',l)}ren=null;return showMenu()}
